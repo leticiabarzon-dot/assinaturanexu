@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de Assinatura Nexu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #001949;
+      --gold: #ffd467;
+      --paper: #f5f1e8;
+      --ink: #142033;
+      --muted: #526072;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+    }
+
+    .page {
+      width: min(980px, calc(100vw - 32px));
+      margin: 30px auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .preview-shell {
+      overflow-x: auto;
+      padding: 18px 0 8px;
+    }
+
+    .signature {
+      position: relative;
+      width: 860px;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #001949 url("assets/fundo-limpo-860x250.png") center / 860px 250px no-repeat;
+      color: #fff;
+      box-shadow: 0 18px 44px rgba(0, 25, 73, .18);
+    }
+
+    .signature a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .n-mark {
+      position: absolute;
+      left: 66px;
+      top: 65px;
+      width: 120px;
+      height: 120px;
+    }
+
+    .divider {
+      position: absolute;
+      left: 232px;
+      top: 52px;
+      width: 2px;
+      height: 146px;
+      background: var(--gold);
+    }
+
+    .name {
+      position: absolute;
+      left: 268px;
+      top: 84px;
+      width: 245px;
+      margin: 0;
+      color: #fff;
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 25px;
+      line-height: 29px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .role {
+      position: absolute;
+      left: 268px;
+      top: 160px;
+      color: var(--gold);
+      font-family: "Plus Jakarta Sans", "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .contact-link {
+      position: absolute;
+      left: 540px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 18px;
+      color: #fff;
+      font-size: 13px;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    .contact-link img {
+      width: 17px;
+      height: 17px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .phone { top: 68px; }
+    .site { top: 98px; }
+    .place { top: 128px; }
+
+    .social-link {
+      position: absolute;
+      top: 162px;
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .social-link img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .linkedin { left: 540px; }
+    .instagram { left: 576px; }
+    .facebook { left: 612px; }
+
+    .wordmark {
+      position: absolute;
+      left: 714px;
+      top: 180px;
+      width: 120px;
+      height: 50px;
+      display: block;
+    }
+
+    .wordmark img {
+      width: 120px;
+      height: 50px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .editor {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #e2dbce;
+      border-radius: 8px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #d6d3cb;
+      border-radius: 6px;
+      padding: 10px 11px;
+      font: 14px Arial, Helvetica, sans-serif;
+      color: #102033;
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .button-link {
+      border: 0;
+      border-radius: 6px;
+      min-height: 38px;
+      padding: 10px 14px;
+      background: var(--navy);
+      color: #fff;
+      font: 700 13px Arial, Helvetica, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notes {
+      color: #465365;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100vw - 20px, 980px); margin: 18px auto; }
+      .editor { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="preview-shell" aria-label="Previa da assinatura">
+      <div class="signature" id="signature">
+        <img class="n-mark" src="assets/nexu-n-dourado.png" alt="Nexu">
+        <span class="divider" aria-hidden="true"></span>
+
+        <h1 class="name" id="sigName">Leticia Paola<br>Barzon Oliveira</h1>
+        <div class="role" id="sigRole">PROJETOS</div>
+
+        <a class="contact-link phone" id="sigPhoneLink" href="https://wa.me/5511987291331" target="_blank" rel="noopener noreferrer">
+          <img src="assets/whatsapp.png" alt="">
+          <span id="sigPhone">(11) 98729-1331</span>
+        </a>
+        <a class="contact-link site" href="https://www.nexuconsultoria.com.br" target="_blank" rel="noopener noreferrer">
+          <img src="assets/site.png" alt="">
+          <span>www.nexuconsultoria.com.br</span>
+        </a>
+        <a class="contact-link place" href="https://www.google.com/maps/search/?api=1&query=Avenida%20Sagit%C3%A1rio%20138%20Sala%20401%20Torre%20London%20Condom%C3%ADnio%20Alpha%20Square%20Alphaville%20Barueri%20SP" target="_blank" rel="noopener noreferrer">
+          <img src="assets/localizacao.png" alt="">
+          <span>Alphaville, Barueri - SP</span>
+        </a>
+
+        <a class="social-link linkedin" href="https://www.linkedin.com/company/nexu-consultoria/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <img src="assets/linkedin.png" alt="">
+        </a>
+        <a class="social-link instagram" href="https://www.instagram.com/nexuconsultoria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="assets/instagram.png" alt="">
+        </a>
+        <a class="social-link facebook" href="https://www.facebook.com/nexuconsultoria/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img src="assets/facebook.png" alt="">
+        </a>
+
+        <a class="wordmark" href="https://www.nexuconsultoria.com.br" target="_blank" rel="noopener noreferrer" aria-label="Site Nexu">
+          <img src="assets/nexu-wordmark.png" alt="NEXU Consultoria">
+        </a>
+      </div>
+    </section>
+
+    <section class="editor">
+      <label>Nome
+        <input id="nameInput" value="Leticia Paola Barzon Oliveira" autocomplete="name">
+      </label>
+      <label>Funcao
+        <input id="roleInput" value="Projetos">
+      </label>
+      <label>Telefone
+        <input id="phoneInput" value="(11) 98729-1331" inputmode="tel">
+      </label>
+      <label>URL base dos assets
+        <input id="baseInput" value="assets">
+      </label>
+      <div class="actions">
+        <button type="button" id="copyBtn">Copiar HTML da assinatura</button>
+        <a class="button-link" href="assinatura-email.html" download>Baixar HTML</a>
+        <span class="status" id="status"></span>
+      </div>
+    </section>
+
+    <p class="notes">
+      Para GitHub Pages, publique tudo e use a URL base dos assets como
+      <strong>https://SEU-USUARIO.github.io/assinatura-nexu/assets</strong>
+      antes de copiar o HTML para o e-mail.
+    </p>
+  </main>
+
+  <script>
+    const links = {
+      site: "https://www.nexuconsultoria.com.br",
+      maps: "https://www.google.com/maps/search/?api=1&query=Avenida%20Sagit%C3%A1rio%20138%20Sala%20401%20Torre%20London%20Condom%C3%ADnio%20Alpha%20Square%20Alphaville%20Barueri%20SP",
+      linkedin: "https://www.linkedin.com/company/nexu-consultoria/posts/?feedView=all",
+      instagram: "https://www.instagram.com/nexuconsultoria/",
+      facebook: "https://www.facebook.com/nexuconsultoria/?locale=pt_BR"
+    };
+
+    const nameInput = document.querySelector("#nameInput");
+    const roleInput = document.querySelector("#roleInput");
+    const phoneInput = document.querySelector("#phoneInput");
+    const baseInput = document.querySelector("#baseInput");
+    const sigName = document.querySelector("#sigName");
+    const sigRole = document.querySelector("#sigRole");
+    const sigPhone = document.querySelector("#sigPhone");
+    const sigPhoneLink = document.querySelector("#sigPhoneLink");
+    const status = document.querySelector("#status");
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function phoneDigits(value) {
+      const digits = String(value).replace(/\D/g, "");
+      return digits.startsWith("55") ? digits : `55${digits}`;
+    }
+
+    function breakName(value) {
+      const words = String(value).trim().split(/\s+/).filter(Boolean);
+      if (words.length <= 2) return escapeHtml(words.join(" ") || "Nome Sobrenome");
+      const mid = Math.ceil(words.length / 2);
+      return `${escapeHtml(words.slice(0, mid).join(" "))}<br>${escapeHtml(words.slice(mid).join(" "))}`;
+    }
+
+    function asset(path) {
+      return `${baseInput.value.replace(/\/$/, "")}/${path}`;
+    }
+
+    function updateSignature() {
+      sigName.innerHTML = breakName(nameInput.value);
+      sigRole.textContent = (roleInput.value || "Cargo").toUpperCase();
+      sigPhone.textContent = phoneInput.value || "(11) 00000-0000";
+      sigPhoneLink.href = `https://wa.me/${phoneDigits(phoneInput.value || "5511000000000")}`;
+    }
+
+    function emailHtml() {
+      const name = breakName(nameInput.value);
+      const role = escapeHtml((roleInput.value || "Cargo").toUpperCase());
+      const phone = escapeHtml(phoneInput.value || "(11) 00000-0000");
+      const wa = `https://wa.me/${phoneDigits(phoneInput.value || "5511000000000")}`;
+
+      return `<div style="position:relative;width:860px;height:250px;overflow:hidden;border-radius:18px;background:#001949 url('${asset("fundo-limpo-860x250.png")}') center/860px 250px no-repeat;font-family:Inter,Arial,Helvetica,sans-serif;color:#fff;">
+  <img src="${asset("nexu-n-dourado.png")}" width="120" height="120" alt="Nexu" style="position:absolute;left:66px;top:65px;width:120px;height:120px;border:0;display:block;">
+  <span style="position:absolute;left:232px;top:52px;width:2px;height:146px;background:#FFD467;display:block;"></span>
+  <div style="position:absolute;left:268px;top:84px;width:245px;color:#fff;font-family:'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:25px;line-height:29px;font-weight:800;letter-spacing:0;">${name}</div>
+  <div style="position:absolute;left:268px;top:160px;color:#FFD467;font-family:'Plus Jakarta Sans','Segoe UI',Arial,Helvetica,sans-serif;font-size:11px;line-height:1;font-weight:700;letter-spacing:3px;text-transform:uppercase;">${role}</div>
+  <a href="${wa}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:540px;top:68px;height:18px;display:block;color:#fff;text-decoration:none;font-size:13px;line-height:18px;white-space:nowrap;"><img src="${asset("whatsapp.png")}" width="17" height="17" alt="" style="width:17px;height:17px;border:0;display:inline-block;vertical-align:-3px;margin-right:9px;">${phone}</a>
+  <a href="${links.site}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:540px;top:98px;height:18px;display:block;color:#fff;text-decoration:none;font-size:13px;line-height:18px;white-space:nowrap;"><img src="${asset("site.png")}" width="17" height="17" alt="" style="width:17px;height:17px;border:0;display:inline-block;vertical-align:-3px;margin-right:9px;">www.nexuconsultoria.com.br</a>
+  <a href="${links.maps}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:540px;top:128px;height:18px;display:block;color:#fff;text-decoration:none;font-size:13px;line-height:18px;white-space:nowrap;"><img src="${asset("localizacao.png")}" width="17" height="17" alt="" style="width:17px;height:17px;border:0;display:inline-block;vertical-align:-3px;margin-right:9px;">Alphaville, Barueri - SP</a>
+  <a href="${links.linkedin}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:540px;top:162px;width:20px;height:20px;display:block;"><img src="${asset("linkedin.png")}" width="20" height="20" alt="LinkedIn" style="width:20px;height:20px;border:0;display:block;"></a>
+  <a href="${links.instagram}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:576px;top:162px;width:20px;height:20px;display:block;"><img src="${asset("instagram.png")}" width="20" height="20" alt="Instagram" style="width:20px;height:20px;border:0;display:block;"></a>
+  <a href="${links.facebook}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:612px;top:162px;width:20px;height:20px;display:block;"><img src="${asset("facebook.png")}" width="20" height="20" alt="Facebook" style="width:20px;height:20px;border:0;display:block;"></a>
+  <a href="${links.site}" target="_blank" rel="noopener noreferrer" style="position:absolute;left:714px;top:180px;width:120px;height:50px;display:block;"><img src="${asset("nexu-wordmark.png")}" width="120" height="50" alt="NEXU Consultoria" style="width:120px;height:50px;border:0;display:block;"></a>
+</div>`;
+    }
+
+    [nameInput, roleInput, phoneInput].forEach((input) => input.addEventListener("input", updateSignature));
+
+    document.querySelector("#copyBtn").addEventListener("click", async () => {
+      updateSignature();
+      await navigator.clipboard.writeText(emailHtml());
+      status.textContent = "HTML copiado.";
+      window.setTimeout(() => { status.textContent = ""; }, 2200);
+    });
+
+    updateSignature();
+  </script>
+</body>
+</html>
